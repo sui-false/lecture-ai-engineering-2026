@@ -30,6 +30,29 @@ server.tool()(tools.search_glossary)
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
 
 
+@server.tool()
+def make_quiz(lecture: int) -> str:
+    """指定した第1〜6回の用語から1つ選び、確認問題と答えを返す。
+
+    「第2回の確認問題を出して」のように、復習用の問題を求められたときに使う。
+    lectureには1から6までの回番号を指定する。
+    """
+    if not 1 <= lecture <= 6:
+        return f"指定できる回は第1〜6回です。第{lecture}回は範囲外なので、1〜6の回番号で指定してください。"
+
+    entries = [entry for entry in tools.load_glossary() if entry["lecture"] == lecture]
+    if not entries:
+        return f"第{lecture}回の用語が用語集にありません。別の回（1〜6）を指定してください。"
+
+    import random
+
+    entry = random.choice(entries)
+    return (
+        f"第{lecture}回の確認問題：『{entry['term']}』とは何ですか？\n"
+        f"答え：{entry['definition']}"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="用語集 MCP サーバー")
     parser.add_argument("--http", action="store_true", help="Streamable HTTP で起動する（既定は stdio）")
