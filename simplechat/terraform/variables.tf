@@ -66,6 +66,28 @@ variable "lambda_timeout_seconds" {
   default     = 30
 }
 
+variable "stable_version" {
+  description = "live エイリアスが主に指す安定版（Blue）。null のときは最新バージョン"
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.stable_version == null || can(regex("^[1-9][0-9]*$", var.stable_version))
+    error_message = "stable_version は null または 1 以上の Lambda バージョン番号にしてください。"
+  }
+}
+
+variable "canary_weight" {
+  description = "最新バージョン（Green）に振り分ける割合（0 以上 1 未満）"
+  type        = number
+  default     = 0
+
+  validation {
+    condition     = var.canary_weight >= 0 && var.canary_weight < 1
+    error_message = "canary_weight は 0 以上 1 未満にしてください。"
+  }
+}
+
 variable "log_retention_days" {
   description = "Lambda のログ（CloudWatch Logs）の保持日数"
   type        = number
