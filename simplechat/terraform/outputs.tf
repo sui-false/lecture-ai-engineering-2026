@@ -33,6 +33,11 @@ output "chat_lambda_function_name" {
   value       = aws_lambda_function.chat.function_name
 }
 
+output "chat_lambda_latest_version" {
+  description = "チャット用 Lambda の最新発行済みバージョン"
+  value       = aws_lambda_function.chat.version
+}
+
 output "user_pool_id" {
   description = "Cognito ユーザープール ID"
   value       = aws_cognito_user_pool.chatbot.id
